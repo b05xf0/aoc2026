@@ -1,0 +1,16 @@
+# AoC inputs: the author asks that they not be shared publicly
+inputs/
+
+# Haskell build artifacts (ghc -O2)
+*.hi
+*.o
+*.dyn_hi
+*.dyn_o
+hs/Day[0-9][0-9]
+dist-newstyle/
+
+# .NET
+bin/
+obj/
+
+.vscode/
