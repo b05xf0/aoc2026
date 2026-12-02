@@ -1,10 +1,9 @@
+import Data.List (group, sort, sortOn)
+
 main :: IO ()
 main = do
   input <- getContents
-  let ls = lines input
-  print (part1 ls)
-  print (part2 ls)
+  print $ part1 input
 
-part1, part2 :: [String] -> Int
-part1 = length
-part2 = const 0
+part1 :: String -> Int
+part1 = product . concatMap (take 1) . take 3 . sortOn (negate . length) . group . sort . map read . lines

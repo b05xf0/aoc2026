@@ -1,8 +1,13 @@
 var input = Console.In.ReadToEnd().TrimEnd();
-var lines = input.Split('\n');
 
-Console.WriteLine(Part1(lines));
-Console.WriteLine(Part2(lines));
+Console.WriteLine(Part1(input));
 
-static int Part1(string[] ls) => ls.Length;
-static int Part2(string[] ls) => 0;
+static long Part1(string xs) => xs
+  .Split('\n')
+  .Select(int.Parse)
+  .ToArray()
+  .CountBy(x => x)
+  .OrderByDescending(x => x.Value)
+  .Take(3)
+  .Select(x => x.Key)
+  .Aggregate(1L, (acc, id) => acc * id);
