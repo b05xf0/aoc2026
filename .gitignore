@@ -1,5 +1,7 @@
 # AoC inputs: the author asks that they not be shared publicly
-inputs/
+# (example inputs from the puzzle text are kept)
+inputs/*
+!inputs/*.example.txt
 
 # Haskell build artifacts (ghc -O2)
 *.hi
